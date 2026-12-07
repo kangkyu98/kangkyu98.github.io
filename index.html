@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kangkyu Kwon</title>
+<meta name="description" content="Kangkyu Kwon, PhD student in Electrical Engineering and Computer Science at MIT. Sensors that compute: nanoresistor arrays and freestanding membrane sensors.">
+<meta name="color-scheme" content="light">
+<style>
+:root{
+  --bg:#fff;--alt:#f5f5f7;--tile:#fff;--ink:#1d1d1f;--mute:#6e6e73;--faint:#86868b;--line:#d2d2d7;--link:#0066cc;
+  --nav:rgba(255,255,255,.78);--chip:#e8e8ed;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.47;letter-spacing:-.022em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:60px;background:var(--bg);padding:8px 12px;z-index:20}
+.wrap{max-width:1024px;margin:0 auto;padding:0 22px}
+.narrow{max-width:760px}
+.go::after{content:"\00a0›"}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:48px;gap:16px}
+.nav .me{font-weight:600;font-size:15px;color:var(--ink);white-space:nowrap}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav li a{display:block;padding:14px 0;font-size:12.5px;letter-spacing:-.01em;color:var(--ink);opacity:.82;white-space:nowrap}
+.nav li a:hover{opacity:1;text-decoration:none}
+.nav li a:focus-visible{outline-offset:-3px}
+.nav nav{min-width:0}
+
+/* hero */
+.hero{text-align:center;padding:clamp(72px,11vw,132px) 0 clamp(64px,9vw,112px)}
+.hero h1{font-size:clamp(48px,9vw,96px);line-height:1.04;font-weight:600;letter-spacing:-.035em}
+.hero .role{margin-top:14px;font-size:clamp(19px,2.4vw,24px);line-height:1.25;color:var(--mute);letter-spacing:-.015em}
+.hero .lede{margin:30px auto 0;max-width:21em;font-size:clamp(24px,3.4vw,36px);line-height:1.16;font-weight:600;letter-spacing:-.028em}
+.hero .lede span{color:var(--faint)}
+.links{margin-top:30px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;font-size:clamp(17px,2vw,21px)}
+
+/* sections */
+section{padding:clamp(64px,9vw,112px) 0}
+.alt{background:var(--alt)}
+.eyebrow{font-size:17px;font-weight:600;color:var(--mute);letter-spacing:-.01em;margin-bottom:8px}
+h2{font-size:clamp(34px,5.4vw,56px);line-height:1.07;font-weight:600;letter-spacing:-.03em}
+h2 span{color:var(--faint)}
+.sub{margin-top:18px;font-size:clamp(19px,2.2vw,21px);line-height:1.38;color:var(--mute);max-width:36em;letter-spacing:-.015em}
+.head{margin-bottom:clamp(36px,5vw,56px)}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(28px,5vw,64px);align-items:start}
+.about.nop{grid-template-columns:minmax(0,1fr)}
+.about p{font-size:clamp(19px,2.2vw,21px);line-height:1.42;letter-spacing:-.015em;max-width:34em}
+.about p+p{margin-top:18px}
+.portrait{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:22px}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.rows .yr{color:var(--mute);font-variant-numeric:tabular-nums}
+.rows b{font-weight:600}
+.rows small{display:block;margin-top:3px;font-size:14px;line-height:1.43;color:var(--mute);letter-spacing:-.01em}
+.edu{margin-top:clamp(36px,5vw,56px)}
+
+/* tiles */
+.grid{display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{background:var(--tile);border-radius:22px;padding:30px 28px 28px;display:flex;flex-direction:column;overflow:hidden}
+section:not(.alt) .tile{background:var(--alt)}
+.tile .k{font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.tile h3,.tile h4{font-size:24px;line-height:1.17;font-weight:600;letter-spacing:-.02em}
+.tile p{margin-top:10px;font-size:15.5px;line-height:1.45;color:var(--mute);letter-spacing:-.012em}
+.tile .foot{margin-top:auto;padding-top:18px;font-size:15.5px}
+.tile .wip{color:var(--mute)}
+.tile .pimg{display:block;width:calc(100% + 56px);max-width:none;margin:-30px -28px 24px;aspect-ratio:16/10;object-fit:contain;background:#fff}
+
+.col{border-top:1px solid var(--ink);padding-top:18px}
+.col .k{display:block;font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.col h3{font-size:24px;line-height:1.17;font-weight:600;letter-spacing:-.02em}
+.col p{margin-top:10px;font-size:17px;line-height:1.47;color:var(--mute)}
+.grid.plain{gap:32px}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid.four .col h3{font-size:21px}
+.grid.four .col p{font-size:15.5px;line-height:1.45}
+
+/* research */
+.theme{padding-top:clamp(40px,5vw,60px);margin-top:clamp(40px,5vw,60px);border-top:1px solid var(--line)}
+.head+.theme{border-top:0;margin-top:0;padding-top:0}
+.theme>h3{font-size:clamp(26px,3.4vw,34px);line-height:1.12;font-weight:600;letter-spacing:-.025em}
+.theme>h3 em{font-style:normal;font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--mute);margin-left:10px;vertical-align:middle}
+.theme>p{margin:12px 0 28px;color:var(--mute);max-width:40em;font-size:19px;line-height:1.42;letter-spacing:-.015em}
+
+/* publications */
+.tools{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--chip);padding:3px;border-radius:11px}
+.seg button{font:inherit;font-size:14px;letter-spacing:-.01em;color:var(--ink);background:none;border:0;border-radius:8px;padding:7px 13px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.16);font-weight:600}
+.search{font:inherit;font-size:15px;color:var(--ink);background:var(--chip);border:0;border-radius:11px;padding:10px 14px;width:min(100%,260px)}
+.search::placeholder{color:#5c5c61;opacity:1}
+#count{font-size:14px;color:var(--mute);margin:10px 0 0}
+[hidden]{display:none!important}
+.year{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;border-top:1px solid var(--line);padding-top:22px;margin-top:34px}
+.year>h3{font-size:28px;font-weight:600;letter-spacing:-.02em;color:var(--faint);font-variant-numeric:tabular-nums;line-height:1.1}
+.pub{padding:0 0 22px}
+.pub h4{font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.018em}
+.pub h4 a{color:var(--ink)}
+.pub h4 a:hover{color:var(--link);text-decoration:none}
+.pub p{font-size:15px;line-height:1.45;color:var(--mute);margin-top:4px;letter-spacing:-.01em}
+.pub p b{color:var(--ink);font-weight:600}
+.note{margin-top:26px;font-size:14px;color:var(--mute)}
+
+/* honors */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,72px)}
+.cols h3{font-size:24px;font-weight:600;letter-spacing:-.02em;margin-bottom:16px}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)}
+.list li span:last-child{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.list small{display:block;font-size:14px;color:var(--mute);letter-spacing:-.01em}
+
+/* contact */
+.contact{text-align:center}
+.contact .mail{display:inline-block;margin-top:22px;font-size:clamp(24px,3.6vw,36px);font-weight:600;letter-spacing:-.025em}
+.contact .where{margin-top:12px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;font-size:12px;color:var(--mute);letter-spacing:-.005em}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media (max-width:860px){
+  .grid,.grid.two,.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about{grid-template-columns:minmax(0,1fr)}
+  .portrait{max-width:240px}
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .grid,.grid.two,.grid.four{grid-template-columns:minmax(0,1fr)}
+  .rows li,.year{grid-template-columns:minmax(0,1fr);gap:4px}
+  .nav .me{display:none}
+  .nav nav{flex:1;min-width:0}
+  .nav ul{gap:8px;justify-content:space-between;overflow:visible}
+  .nav li a{font-size:12px;letter-spacing:-.02em}
+  .tile h3,.tile h4{font-size:22px}
+}
+@media (max-width:430px){
+  .nav .wrap{height:auto;padding-top:4px;padding-bottom:4px}
+  .nav ul{flex-wrap:wrap;justify-content:center;gap:0 16px}
+  .nav li a{padding:7px 0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="me" href="#top">Kangkyu Kwon</a>
+    <nav aria-label="Sections"><ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#design">Design</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#honors">Honors</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero wrap" id="top">
+  <h1>Kangkyu Kwon</h1>
+  <p class="role">PhD student, Electrical Engineering and Computer Science, MIT</p>
+  <p class="lede">Sensors that compute. <span>Toward electronic skin that processes its own signals.</span></p>
+  <p class="links">
+    <a class="go" href="https://scholar.google.com/citations?user=tJ1kR2IAAAAJ">Google Scholar</a>
+    <a class="go" href="https://www.linkedin.com/in/kangkyu98/">LinkedIn</a>
+    <a class="go" href="#publications">Publications</a>
+    <a class="go" href="#contact">Contact</a>
+  </p>
+</div>
+
+<section id="about" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <h2>About.</h2>
+    </div>
+    <div class="about">
+      <div>
+        <p>I am a PhD student in Electrical Engineering and Computer Science at MIT, advised by Prof. Jeehwan Kim and Prof. Suraj Cheema. I work on hardware that brings sensing and computing closer together: nanoresistor arrays for neuromorphic computing, and freestanding semiconductor membranes made by remote epitaxy for skin-like sensors and implants.</p>
+        <p>Before MIT I studied Electrical and Computer Engineering at Georgia Tech, in a dual degree program with KAIST. In Prof. Woon-Hong Yeo's lab I worked on wearable bioelectronics with machine learning: a wireless swallowing monitor for detecting silent aspiration, a full-body motion suit, a respirator that adjusts its own fit, and a soft exoskeleton that reads intent from muscle signals.</p>
+      </div>
+      <img class="portrait" src="portrait.jpg" alt="Portrait of Kangkyu Kwon" width="800" height="1000" onerror="this.closest('.about').classList.add('nop');this.remove()">
+    </div>
+    <ol class="rows edu" aria-label="Education">
+      <li><span class="yr">2024–</span><span><b>PhD, Electrical Engineering and Computer Science, MIT</b><small>Jeehwan Kim Research Group. Advisors Prof. Jeehwan Kim and Prof. Suraj Cheema. Mechanical Engineering 2024–2025, EECS since 2025.</small></span></li>
+      <li><span class="yr">2022–2024</span><span><b>MS, Electrical and Computer Engineering, Georgia Institute of Technology</b><small>Advisors Prof. Woon-Hong Yeo and Prof. Omer T. Inan. Thesis: multimodal biosignal monitoring systems for automated health diagnostics and rehabilitation via machine learning.</small></span></li>
+      <li><span class="yr">2018–2022</span><span><b>BS, Electrical and Computer Engineering, Georgia Institute of Technology and KAIST</b><small>Dual degree joint program: Electrical and Computer Engineering at Georgia Tech, Electrical Engineering at KAIST. Graduated with Highest Honor (summa cum laude).</small></span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="design">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Design approach</p>
+      <h2>The body sets the shape. <span>I design electronics to fit people.</span></h2>
+      <p class="sub">The materials, circuits and algorithms follow from where the device sits on the body.</p>
+    </div>
+    <div class="grid plain">
+      <div class="col"><span class="k">Form</span><h3>Start from the body</h3><p>A sensor that someone wears all night or all day has to be thin, soft and wireless. That constraint decides the material and the layout before any circuit is drawn: skin-like patches, sensors built into textiles, and membranes thin enough to bend with a stent.</p></div>
+      <div class="col"><span class="k">System</span><h3>Design across scales</h3><p>Across projects my work spans the stack: releasing thin semiconductor films, designing circuits, and running learning algorithms on a small processor. Choices at one scale are made with the others in view.</p></div>
+      <div class="col"><span class="k">People</span><h3>Test with the people who need it</h3><p>The swallowing monitor was demonstrated with post-stroke patients and compared with the videofluoroscopic swallow study, the clinical standard. The wireless sleep patches were built for sleep studies at home. I judge a device by whether it works on a real person outside the lab.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="research" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Research</p>
+      <h2>Toward sensors that compute. <span>From materials to systems.</span></h2>
+      <p class="sub">A robot covered in skin-like sensors produces a flood of data to move and process. I work toward sensors that compute, so that the device that feels a signal also begins to interpret it.</p>
+    </div>
+
+    <div class="theme">
+      <h3>Neuromorphic and in-sensor computing hardware <em>Current</em></h3>
+      <p>Arrays of nanoscale resistors designed to do the multiply-and-add of a neural network in the analog domain, with the circuits, FPGA test systems and chip design needed to run them.</p>
+      <div class="grid two">
+        <div class="tile"><span class="k">Arrays and circuits</span><h4>Nanoresistor-array computing</h4><p>Computing hardware built on nanoresistor arrays: input and output interface circuits, FPGA-based characterization, and chip design and tape-out preparation.</p><div class="foot wip">In progress</div></div>
+        <div class="tile"><span class="k">Robotics</span><h4>Resistor-array chip for robot control</h4><p>Running the action model of a robot manipulation policy on a resistor-array chip, with the goal of driving a robot hand or arm at low power. Evaluated in closed-loop robot simulation, with the chip tape-out in preparation.</p><div class="foot wip">In progress</div></div>
+      </div>
+    </div>
+
+    <div class="theme">
+      <h3>Freestanding membrane sensors <em>Current</em></h3>
+      <p>Remote epitaxy and 2D-layer transfer release single-crystal semiconductor films from their wafer. The resulting membranes are thin enough to bend with skin or a medical implant, and I build them into complete sensing systems.</p>
+      <div class="grid two">
+        <div class="tile"><span class="k">Electronic skin</span><h4>Optoelectronic e-skin</h4><p>A freestanding optoelectronic skin for epidermal gas sensing: layer transfer, polyimide bonding, sensing electronics and inference on a microcontroller.</p><div class="foot wip">In progress</div></div>
+        <div class="tile"><span class="k">Implants</span><h4>Strain sensing for stents</h4><p>Ultrathin freestanding semiconductor membranes as strain sensors that monitor stent deformation in real time.</p><div class="foot wip">In progress</div></div>
+      </div>
+    </div>
+
+    <div class="theme">
+      <h3>Wearable bioelectronics with machine learning</h3>
+      <p>Soft, skin-mounted sensors paired with learning algorithms, developed with hospital and industry partners for rehabilitation, sleep medicine and human augmentation.</p>
+      <div class="grid two">
+        <div class="tile"><img class="pimg" src="img/exo.jpg" alt="Overview illustration: a wearer with a soft pneumatic exoskeleton, skin-mounted EMG sensor, cloud-based deep learning, and four assisted arm motions" style="background:#fff" loading="lazy" onerror="this.remove()"><span class="k">Human augmentation</span><h4>Intention-driven exoskeleton</h4><p>A soft upper-limb exoskeleton that predicts what the wearer is about to do from skin-mounted EMG sensors and cloud-based deep learning, then adds strength to the motion: 5.15× average strength augmentation, as reported in the paper.</p><div class="foot"><a class="go" href="https://doi.org/10.1038/s41528-024-00297-0">Read the paper</a></div></div>
+        <div class="tile"><img class="pimg" src="img/swallow.jpg" alt="Illustration of a neck-worn patch sending muscle and sound signals to a tablet that labels each swallow" style="background:#1d1b1c" loading="lazy" onerror="this.remove()"><span class="k">Rehabilitation</span><h4>Swallowing monitor for silent aspiration</h4><p>A wireless multimodal wearable that records muscle activity and swallowing sound, then classifies swallows and detects aspiration. Demonstrated with post-stroke patients and compared with the videofluoroscopic swallow study.</p><div class="foot"><a class="go" href="https://doi.org/10.1002/advs.202404211">Read the paper</a></div></div>
+        <div class="tile"><img class="pimg" src="img/sleep.jpg" alt="Two thin, flexible sleep patches held in the hands: the forehead patch and the chin patch" style="background:#fff" loading="lazy" onerror="this.remove()"><span class="k">Sleep medicine</span><h4>Sleep monitoring patches for the home</h4><p>Wireless patches that score sleep stages with 82.43% overall accuracy and detect obstructive sleep apnea with 88.5% accuracy.</p><div class="foot"><a class="go" href="https://doi.org/10.1126/sciadv.adg9671">Read the paper</a></div></div>
+        <div class="tile"><img class="pimg" src="img/suit.jpg" alt="A body suit with strain sensors at the joints and a watch screen showing the recognised activity" style="background:#eceaeb" loading="lazy" onerror="this.remove()"><span class="k">Motion recognition</span><h4>Full-body motion suit</h4><p>Textile-integrated nanomaterial strain sensors and soft electronics for real-time, continuous recognition of full-body motion using cloud computing.</p><div class="foot"><a class="go" href="https://doi.org/10.1021/acsami.4c17369">Read the paper</a></div></div>
+        <div class="tile"><img class="pimg" src="img/mask.jpg" alt="Overview of the smart respirator: pressure sensors, a humidity sensor and a small actuator on the mask exchange data with a phone app, which tightens the fit and warns when humidity is high" style="background:#fff" loading="lazy" onerror="this.remove()"><span class="k">Protective equipment</span><h4>Smart respirator with self-adaptive fit</h4><p>A filtering facepiece respirator that adjusts its own fit to the wearer's face and monitors humidity wirelessly.</p><div class="foot"><a class="go" href="https://doi.org/10.1016/j.biomaterials.2024.122866">Read the paper</a></div></div>
+        <div class="tile"><span class="k">Assistive technology</span><h4>Thermal Braille gloves with machine vision</h4><p>Smart glasses read the surroundings with machine learning, and gloves deliver the result as Braille through small thermal units on the fingers, for people with visual impairment.</p><div class="foot wip">Under review</div></div>
+        <div class="tile"><span class="k">Ophthalmology</span><h4>Wearable electroretinography patch</h4><p>A thin, stretchable dry-electrode patch and a light-stimulating goggle record the retina's electrical response, tested alongside a clinical reference instrument.</p><div class="foot wip">In progress</div></div>
+      </div>
+    </div>
+
+    <div class="theme">
+      <h3>Reviews and perspectives</h3>
+      <p>Surveys of soft robotics, wearable sensing and the machine learning that turns sensor signals into recognized motion.</p>
+      <div class="grid two">
+        <div class="tile"><img class="pimg" src="img/softactuator.jpg" alt="Diagram of an untethered soft robot with its functional components: soft actuator, sensors, energy storage, feedback control and machine learning" style="background:#fff" loading="lazy" onerror="this.remove()"><span class="k">Soft robotics</span><h4>Untethered soft actuators</h4><p>How soft actuators can cut the cord: the materials, power sources and control needed for standalone soft robots.</p><div class="foot"><a class="go" href="https://doi.org/10.1038/s41467-024-47639-0">Read the paper</a></div></div>
+        <div class="tile"><img class="pimg" src="img/nsr.jpg" alt="Illustration: signals from a sensor on the wrist pass through machine learning, drawn as a circuit tree around a pointing hand" style="background:#f9f1ee" loading="lazy" onerror="this.remove()"><span class="k">Wearable sensing</span><h4>Machine-learned wearable sensors</h4><p>Wearable sensors with machine learning for real-time hand-motion recognition, and what stands between the lab and practical use.</p><div class="foot"><a class="go" href="https://doi.org/10.1093/nsr/nwad298">Read the paper</a></div></div>
+      </div>
+    </div>
+    <p class="note">Figures are from Figure 1 of each linked paper, an open-access article under a Creative Commons Attribution licence (sleep patches: Attribution-NonCommercial). Exoskeleton: Lee &amp; Kwon et al., Figure 1 in full. Swallowing monitor: Shin, Lee &amp; Kwon et al., panel A. Sleep patches: Kwon, Kim, Kwon et al., panels E and F. Motion suit: Kwon, Lee &amp; Chung et al., panels A and B. Soft actuators: Jung &amp; Kwon et al., panel e. Wearable sensors: Pyun &amp; Kwon et al., left part of Figure 1 (panels reproduced from other publishers are left out). Respirator: Kwon, Lee et al., <i>Biomaterials</i> 314, 122866 (2025), Figure 1A, © Elsevier, reused by the author. All cropped, with panel letters removed; no other changes.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="head">
+      <h2>Skills.</h2>
+    </div>
+    <div class="grid plain four">
+      <div class="col"><span class="k">Fabrication</span><h3>Devices and thin films</h3><p>Cleanroom processing, including reactive ion etching, rapid thermal processing, and ALD and PVD thin-film deposition. Remote epitaxy for freestanding membranes.</p></div>
+      <div class="col"><span class="k">Hardware</span><h3>Circuits and systems</h3><p>Circuit design and simulation in Cadence Virtuoso and LTspice. FPGA design in Verilog and VHDL. PCB design in Altium Designer. Embedded C and Bluetooth Low Energy firmware. Oscilloscopes and logic analyzers. Raspberry Pi.</p></div>
+      <div class="col"><span class="k">Modeling</span><h3>Simulation</h3><p>COMSOL and finite element analysis. MATLAB. ADS. AutoCAD. Compute-in-memory architecture modeling with CiMLoop. Robot simulation in MuJoCo.</p></div>
+      <div class="col"><span class="k">Software</span><h3>Machine learning</h3><p>Python and C++. PyTorch and TensorFlow. Deep learning for wearable-sensor signals.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="publications" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <h2>Publications.</h2>
+    </div>
+    <div class="tools" id="tools" hidden>
+      <div class="seg" id="seg" role="group" aria-label="Filter publications"></div>
+      <input class="search" id="q" type="search" placeholder="Search" aria-label="Search publications">
+    </div>
+    <p id="count" aria-live="polite"></p>
+    <div id="pubs">
+      <div class="year"><h3>2025</h3><div>
+        <article class="pub" data-g="wear"><h4><a href="https://doi.org/10.1021/acsami.5c03558">Wireless flexible potentiometric microsensors for temperature-compensated sweat electrolyte monitoring</a></h4><p>J. Lee†, L. M. Liberty†, I. Soltis, <b>K. Kwon</b>, D. Chong, Y. Kwon, W.-H. Yeo*</p><p><i>ACS Applied Materials &amp; Interfaces</i> 17(25), 36345–36355</p></article>
+        <article class="pub" data-g="wear ml lead"><h4><a href="https://doi.org/10.1021/acsami.4c17369">Full body-worn textile-integrated nanomaterials and soft electronics for real-time continuous motion recognition using cloud computing</a></h4><p><b>K. Kwon</b>†, Y. J. Lee†, S. Chung†, J. Lee, Y. Na, Y. Kwon, B. Shin, A. Bateman, J. Lee, M. Guess, J. W. Sohn, J. Lee*, W.-H. Yeo*</p><p><i>ACS Applied Materials &amp; Interfaces</i> 17(5), 7977–7988</p></article>
+        <article class="pub" data-g="wear lead"><h4><a href="https://doi.org/10.1016/j.biomaterials.2024.122866">Smart filtering facepiece respirator with self-adaptive fit and wireless humidity monitoring</a></h4><p><b>K. Kwon</b>†, Y. J. Lee†, Y. Jung, I. Soltis, Y. Na, L. Romero, M. C. Kim, N. Rodeheaver, H. Kim, C. Lee, S. H. Ko*, J. Lee*, W.-H. Yeo*</p><p><i>Biomaterials</i>, 122866</p></article>
+      </div></div>
+      <div class="year"><h3>2024</h3><div>
+        <article class="pub" data-g="wear ml lead"><h4><a href="https://doi.org/10.1002/advs.202404211">Automatic clinical assessment of swallowing behavior and diagnosis of silent aspiration using wireless multimodal wearable electronics</a></h4><p>B. Shin†, S. H. Lee†, <b>K. Kwon</b>†, Y. J. Lee, N. Crispe, S.-Y. Ahn, S. Shelly, N. Sundholm, A. Tkaczuk, M.-K. Yeo*, H. J. Choo*, W.-H. Yeo*</p><p><i>Advanced Science</i> 11(34), 2404211</p></article>
+        <article class="pub" data-g=""><h4><a href="https://doi.org/10.1016/j.nanoen.2024.110004">Energy-saving window for versatile multimode of radiative cooling, energy harvesting, and defrosting functionalities</a></h4><p>Y. Jung, J.-S. Kim, J. Bang, S. H. Choi, <b>K. Kwon</b>, M. J. Lee, I.-K. Oh, J. Song, J. Lee*, S. H. Ko*</p><p><i>Nano Energy</i> 129, 110004</p></article>
+        <article class="pub" data-g="wear ml lead"><h4><a href="https://doi.org/10.1038/s41528-024-00297-0">Intelligent upper-limb exoskeleton integrated with soft bioelectronics and deep learning for intention-driven augmentation</a></h4><p>J. Lee†, <b>K. Kwon</b>†, I. Soltis, J. Matthews, Y. J. Lee, H. Kim, L. Romero, N. Zavanelli, Y. Kwon, S. Kwon, J. Lee, Y. Na, S. H. Lee, K. J. Yu, M. Shinohara, F. L. Hammond, W.-H. Yeo*</p><p><i>npj Flexible Electronics</i> 8, 11</p></article>
+        <article class="pub" data-g="rev lead"><h4><a href="https://doi.org/10.1038/s41467-024-47639-0">Untethered soft actuators for soft standalone robotics</a></h4><p>Y. Jung†, <b>K. Kwon</b>†, J. Lee*, S. H. Ko*</p><p><i>Nature Communications</i> 15, 3510</p></article>
+      </div></div>
+      <div class="year"><h3>2023</h3><div>
+        <article class="pub" data-g="rev ml wear lead"><h4><a href="https://doi.org/10.1093/nsr/nwad298">Machine-learned wearable sensors for real-time hand-motion recognition: toward practical applications</a></h4><p>K. R. Pyun†, <b>K. Kwon</b>†, M. J. Yoo, K. K. Kim, D. Gong, W.-H. Yeo, S. Han*, S. H. Ko*</p><p><i>National Science Review</i>, nwad298</p></article>
+        <article class="pub" data-g="rev ml wear lead"><h4><a href="https://doi.org/10.1109/OJEMB.2023.3330290">Printed strain sensors for motion recognition: a review of materials, fabrication methods, and machine learning algorithms</a></h4><p>N. Zavanelli†, <b>K. Kwon</b>†, W.-H. Yeo*</p><p><i>IEEE Open Journal of Engineering in Medicine and Biology</i></p></article>
+        <article class="pub" data-g="wear ml"><h4><a href="https://doi.org/10.1002/adsr.202300074">Soft smart biopatch for continuous authentication-enabled cardiac biometric systems</a></h4><p>S. H. Lee, Y. J. Lee, <b>K. Kwon</b>, D. Lewis, L. Romero, J. Lee, N. Zavanelli, E. Yan, K. J. Yu, W.-H. Yeo*</p><p><i>Advanced Sensor Research</i>, 2300074</p></article>
+        <article class="pub" data-g="wear ml"><h4><a href="https://doi.org/10.1126/sciadv.adg9671">At-home wireless sleep monitoring patches for the clinical assessment of sleep quality and sleep apnea</a></h4><p>S. Kwon, H. S. Kim, <b>K. Kwon</b>, H. Kim, Y. S. Kim, S. H. Lee, Y.-T. Kwon, J.-W. Jeong, L. M. Trotti, A. Duarte, W.-H. Yeo*</p><p><i>Science Advances</i> 9, eadg9671</p></article>
+      </div></div>
+      <div class="year"><h3>2022</h3><div>
+        <article class="pub" data-g="rev wear lead"><h4><a href="https://doi.org/10.1088/2058-8585/ac6a96">Recent advances in wearable exoskeletons for human strength augmentation</a></h4><p>J. Lee†, <b>K. Kwon</b>†, W.-H. Yeo*</p><p><i>Flexible and Printed Electronics</i> 7, 023002</p></article>
+        <article class="pub" data-g="wear ml lead"><h4><a href="https://doi.org/10.3390/bios12030155">Automatic and accurate sleep stage classification via a convolutional deep neural network and nanomembrane electrodes</a></h4><p><b>K. Kwon</b>†, S. Kwon†, W.-H. Yeo*</p><p><i>Biosensors</i> 12(3), 155</p></article>
+      </div></div>
+    </div>
+    <p class="note" id="none" hidden>No papers match.</p>
+    <p class="note">† co-first authors. * corresponding authors. Full record on <a href="https://scholar.google.com/citations?user=tJ1kR2IAAAAJ">Google Scholar</a>.</p>
+  </div>
+</section>
+
+<section id="honors">
+  <div class="wrap">
+    <div class="head">
+      <h2>Honors and experience.</h2>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Fellowships and awards</h3>
+        <ul class="list">
+          <li><span>Best Paper Award, National Science Review<small>For Machine-learned wearable sensors</small></span><span>2025</span></li>
+          <li><span>MIT EECS Distinguished Engineering Fellowship<small>E.E. Landsman Fellowship Fund</small></span><span>2025</span></li>
+          <li><span>MOGAM-KASBP Scholarship</span><span>2025</span></li>
+          <li><span>Dashin Songchon Global Scholar PhD Fellowship</span><span>2024</span></li>
+          <li><span>Korean Honor Scholarship</span><span>2024</span></li>
+          <li><span>Roger P. Webb Awards<small>ECE Senior Scholar Awards, Georgia Tech</small></span><span>2022</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Experience</h3>
+        <ul class="list">
+          <li><span>Graduate Research Assistant<small>Jeehwan Kim Research Group, MIT</small></span><span>2024–</span></li>
+          <li><span>Research Assistant<small>Prof. Woon-Hong Yeo's lab, Georgia Tech</small></span><span>2021–2024</span></li>
+          <li><span>Research Intern, WIS Medical<small>Biosignal pipelines and a sleep staging algorithm</small></span><span>2023</span></li>
+          <li><span>Student Research Intern, Samsung Electronics<small>FPGA design in Verilog and VHDL</small></span><span>2019–2020</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact alt">
+  <div class="wrap">
+    <h2>Contact.</h2>
+    <a class="mail" href="mailto:kkwon2@mit.edu">kkwon2@mit.edu</a>
+    <p class="where">Jeehwan Kim Research Group, MIT, Cambridge, MA</p>
+    <p class="links">
+      <a class="go" href="https://scholar.google.com/citations?user=tJ1kR2IAAAAJ">Google Scholar</a>
+      <a class="go" href="https://www.linkedin.com/in/kangkyu98/">LinkedIn</a>
+      <a class="go" href="http://jeehwanlab.mit.edu/">Lab website</a>
+    </p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Kangkyu Kwon</div></footer>
+
+<script>
+(function(){
+  var FILTERS=[['all','All'],['lead','Co-first author'],['wear','Wearables'],['ml','Machine learning'],['rev','Reviews']];
+  var cur='all',q='';
+  var seg=document.getElementById('seg'),count=document.getElementById('count'),none=document.getElementById('none');
+  var years=[].slice.call(document.querySelectorAll('#pubs .year'));
+  var items=[].slice.call(document.querySelectorAll('#pubs .pub')).map(function(el){
+    return {el:el,g:(el.getAttribute('data-g')||'').split(' '),text:(el.textContent+' '+el.closest('.year').querySelector('h3').textContent).toLowerCase().replace('k. kwon','k. kwon kangkyu kwon')};
+  });
+  FILTERS.forEach(function(f){
+    var b=document.createElement('button');b.type='button';b.textContent=f[1];b.setAttribute('aria-pressed',f[0]===cur);
+    b.onclick=function(){cur=f[0];[].forEach.call(seg.children,function(x){x.setAttribute('aria-pressed',x===b)});draw()};
+    seg.appendChild(b);
+  });
+  document.getElementById('q').addEventListener('input',function(e){q=e.target.value.trim().toLowerCase();draw()});
+  function draw(){
+    var n=0;
+    items.forEach(function(p){
+      var ok=(cur==='all'||p.g.indexOf(cur)>=0)&&(!q||p.text.indexOf(q)>=0);
+      p.el.hidden=!ok;if(ok)n++;
+    });
+    years.forEach(function(y){y.hidden=!y.querySelector('.pub:not([hidden])')});
+    none.hidden=n>0;
+    count.textContent=n+(n===1?' paper':' papers');
+  }
+  document.getElementById('tools').hidden=false;
+  draw();
+})();
+</script>
+</body>
+</html>
